@@ -59,18 +59,32 @@ module.exports = {
       console.log(err);
     }
   },
+  // deletePost: async (req, res) => {
+  //   try {
+  //     // Find post by id
+  //     let post = await Post.findById({ _id: req.params.id });
+  //     // Delete image from cloudinary
+  //     await cloudinary.uploader.destroy(post.cloudinaryId);
+  //     // Delete post from db
+  //     await Post.remove({ _id: req.params.id });
+  //     console.log("Deleted Post");
+  //     res.redirect("/profile");
+  //   } catch (err) {
+  //     res.redirect("/profile");
+  //   }
   deletePost: async (req, res) => {
     try {
-      // Find post by id
-      let post = await Post.findById({ _id: req.params.id });
-      // Delete image from cloudinary
+      let post = await Post.findById(req.params.id); // Simplified
       await cloudinary.uploader.destroy(post.cloudinaryId);
-      // Delete post from db
-      await Post.remove({ _id: req.params.id });
+      await Post.deleteOne({ _id: req.params.id }); // ✅ Use deleteOne instead
       console.log("Deleted Post");
       res.redirect("/profile");
     } catch (err) {
+      console.log(err); // Log the error to see what's wrong
       res.redirect("/profile");
     }
   },
 };
+// changes Post.remove() → Post.deleteOne() - remove() is deprecated, use deleteOne() or findByIdAndDelete()
+// Simplified findById - You don't need { _id: req.params.id }, just req.params.id
+// Added error logging - console.log(err) to see if there are errors
